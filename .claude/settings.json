@@ -3,6 +3,7 @@
     "IMPECCABLE_OFFLINE": "1",
     "IMPECCABLE_NO_TELEMETRY": "1",
     "IMPECCABLE_NO_TASTE": "1",
-    "DO_NOT_TRACK": "1"
+    "DO_NOT_TRACK": "1",
+    "TOGETHER_API_KEY": ""
   }
 }
