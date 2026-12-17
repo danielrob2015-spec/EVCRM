@@ -126,3 +126,23 @@ Roughly in priority order:
   raise `filters.limit` if you ever need more.
 - No email sending (invites, password reset) — the temp-password flow on
   Team is the only account-recovery path right now, matching the spec.
+
+## 7. Claude design skills
+
+Installed with the Vercel `skills` tool (`--copy`, project-level, pinned in
+`skills-lock.json`; `npx skills install` restores them). `DESIGN.md` at the
+root is the brand brief and wins over any skill's defaults.
+
+- **Impeccable**: design commands and detector rules. Runs offline (see
+  `.claude/settings.json`); never sign in to its paid tier.
+- **Hallmark** (`/hallmark <prompt>`, `/hallmark redesign <path>`,
+  `/hallmark audit <path>`): builds new pages and lints them against
+  AI-looking patterns, contrast, focus and phone layout. The checker runs
+  locally: `node .claude/skills/hallmark/scripts/sloplint.mjs <file> --render`
+  (the `--render` browser pass needs `puppeteer-core` and Chrome; without them
+  the static checks still run). Photos come from its list of openly licensed
+  Wikimedia Commons images and are credited on the page.
+  **Limits:** its paid image generator (`scripts/imagegen.mjs`, Together AI)
+  stays off: `TOGETHER_API_KEY` is set empty in `.claude/settings.json`, and
+  no key for it goes in this repo. Its edit-time hook (`install-hook.mjs`) is
+  not installed.

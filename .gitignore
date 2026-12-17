@@ -5,3 +5,7 @@ node_modules
 *.log
 
 .vercel
+
+# Impeccable design skill: keep its shared config, ignore its local cache and ledgers
+.impeccable/*
+!.impeccable/config.json
